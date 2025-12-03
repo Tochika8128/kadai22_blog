@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>検索結果</h1>
+
+    <p>検索キーワード：<strong><%= keyword %></strong></p>
+
+    <% if (blogs.length === 0) { %>
+    <p>該当する記事はありませんでした。</p>
+    <% } else { %>
+    <ul>
+      <% blogs.forEach(function (blog) { %>
+      <li style="margin-bottom: 1.5em">
+        <h3><%= blog.title %></h3>
+        <p>投稿日：<%= blog.date %></p>
+        <p><%= blog.content %></p>
+      </li>
+      <% }); %>
+    </ul>
+    <% } %>
+
+    <form action="/" method="GET">
+      <button type="submit">メインページへ戻る</button>
+    </form>
+  </body>
+</html>

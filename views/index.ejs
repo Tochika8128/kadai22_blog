@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>簡易ブログ</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>簡易ブログサイト</h1>
+
+    <!-- 新規投稿フォーム -->
+    <section>
+      <h2>新しいブログを投稿</h2>
+      <form action="/" method="POST">
+        <div>
+          <label>タイトル：</label>
+          <input type="text" name="title" required />
+        </div>
+        <div>
+          <label>投稿日：</label>
+          <input type="date" name="date" required />
+        </div>
+        <div>
+          <label>内容：</label><br />
+          <textarea name="content" rows="5" cols="40" required></textarea>
+        </div>
+        <button type="submit">投稿</button>
+      </form>
+    </section>
+
+    <hr />
+
+    <!-- 検索フォーム -->
+    <section>
+      <h2>ブログ検索</h2>
+      <form action="/search" method="POST">
+        <label>キーワード：</label>
+        <input type="text" name="keyword" />
+        <button type="submit">検索</button>
+      </form>
+    </section>
+
+    <hr />
+
+    <!-- ブログ一覧 -->
+    <section>
+      <h2>投稿一覧</h2>
+      <% if (blogs.length === 0) { %>
+      <p>まだ投稿はありません。</p>
+      <% } else { %>
+      <ul>
+        <% blogs.forEach(function (blog) { %>
+        <li style="margin-bottom: 1.5em">
+          <h3><%= blog.title %></h3>
+          <p>投稿日：<%= blog.date %></p>
+          <p><%= blog.content %></p>
+        </li>
+        <% }); %>
+      </ul>
+      <% } %>
+    </section>
+  </body>
+</html>
